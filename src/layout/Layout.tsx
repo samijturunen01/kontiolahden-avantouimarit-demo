@@ -79,7 +79,7 @@ export function Layout() {
           {...menu.panelProps}
           aria-label="Mobiilivalikko"
           data-nav="mobile"
-          className="fixed inset-x-0 top-[var(--header-offset)] bottom-0 overflow-y-auto bg-lake text-paper xl:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100svh-var(--header-offset))] overflow-y-auto overscroll-contain bg-lake text-paper xl:hidden"
         >
           <div className="container-x flex min-h-full flex-col pt-4 pb-10">
             <ul>

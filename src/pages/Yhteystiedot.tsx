@@ -13,7 +13,7 @@ export function Yhteystiedot() {
   const a = site.business.address
   return (
     <>
-      <header className="border-b border-ink/10 bg-paper-2">
+      <div className="border-b border-ink/10 bg-paper-2">
         <div className="container-x py-10 sm:py-14">
           <Breadcrumbs className="text-sm text-ink-soft" linkClassName="underline underline-offset-4 hover:text-ink" />
           <Eyebrow className="mt-5 text-pine-deep [--eyebrow-mark:var(--color-ember)]">Saunan varaus ja yhteydenotot</Eyebrow>
@@ -21,7 +21,7 @@ export function Yhteystiedot() {
           <p className="mt-3 max-w-2xl text-lg text-ink-soft sm:text-xl">Varaa sauna, lähetä jäsenhakemus tai kysy meiltä. Vastaamme sähköpostiin mahdollisimman nopeasti.</p>
           <OpenStatusLine tone="dark" className="mt-4 font-semibold text-ink" />
         </div>
-      </header>
+      </div>
 
       <section id="lomake" aria-labelledby="lomake-otsikko" className="scroll-mt-[calc(var(--header-offset)+1rem)] py-14 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)] lg:gap-16">

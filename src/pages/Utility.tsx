@@ -10,12 +10,12 @@ export function Privacy() {
   const notice = usePrivacyNotice(allForms)
   return (
     <>
-      <header className="border-b border-ink/10 bg-paper-2">
+      <div className="border-b border-ink/10 bg-paper-2">
         <div className="container-x py-10 sm:py-14">
           <Breadcrumbs className="text-sm text-ink-soft" linkClassName="underline underline-offset-4 hover:text-ink" />
           <h1 className="mt-5 text-[clamp(2rem,6.4vw,4rem)] text-ink">{notice.title}</h1>
         </div>
-      </header>
+      </div>
       <div className="container-x py-12 sm:py-16">
         <PrivacyNotice
           forms={allForms}

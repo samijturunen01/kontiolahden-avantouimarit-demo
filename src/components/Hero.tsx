@@ -21,9 +21,9 @@ const THUMBS: Array<{ name: ImageName; label: string; to: string; alt: string }>
 function HeroPicture() {
   const desktop = imageEntry('hero-sauna-kuutamo')!
   return (
-    <picture className="absolute inset-0">
-      {/* Phone: an art-directed crop of the same photo, drawn ~1.7× the screen width by object-fit: cover. */}
-      <source media="(max-width: 47.99rem)" type="image/webp" srcSet={srcSetFor('hero-sauna-kuutamo-phone')} sizes="170vw" />
+    <picture className="absolute inset-x-0 top-0 h-[60%] md:inset-0 md:h-auto">
+      {/* Phone: an art-directed crop of the same photo in the top 60 % of the hero, drawn ~1.4× the screen width. */}
+      <source media="(max-width: 47.99rem)" type="image/webp" srcSet={srcSetFor('hero-sauna-kuutamo-phone')} sizes="140vw" />
       <source type="image/webp" srcSet={srcSetFor('hero-sauna-kuutamo')} sizes="100vw" />
       <img
         src={fallbackSrcFor('hero-sauna-kuutamo')}
@@ -33,7 +33,7 @@ function HeroPicture() {
         loading="eager"
         decoding="sync"
         fetchPriority="high"
-        className="size-full object-cover object-[62%_60%] md:object-[60%_55%]"
+        className="size-full object-cover object-[50%_40%] md:object-[60%_55%]"
       />
     </picture>
   )
@@ -50,14 +50,14 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-lake text-paper" data-hero="">
       <HeroPicture />
       {/* Decorative layers of the signature moment */}
-      <div className="hero-night pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-night pointer-events-none absolute inset-x-0 top-0 h-[60%] md:inset-0 md:h-auto" aria-hidden="true" />
       <div
-        className="hero-glow pointer-events-none absolute top-[30%] left-[18%] aspect-square w-[70%] md:top-[18%] md:left-[44%] md:w-[30%]"
+        className="hero-glow pointer-events-none absolute top-[6%] left-[12%] aspect-square w-[62%] md:top-[18%] md:left-[44%] md:w-[30%]"
         aria-hidden="true"
       />
       {/* Scrim: lake-blue from the text side (left on desktop, bottom on phones) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(10_25_57/0.97)_0%,rgb(10_25_57/0.9)_50%,rgb(10_25_57/0.72)_74%,rgb(10_25_57/0.5)_100%)] md:bg-[linear-gradient(to_right,rgb(10_25_57/0.92)_0%,rgb(10_25_57/0.78)_34%,rgb(10_25_57/0.15)_62%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(10_25_57)_0%,rgb(10_25_57)_40%,rgb(10_25_57/0.8)_52%,rgb(10_25_57/0.3)_68%,rgb(10_25_57/0.15)_100%)] md:bg-[linear-gradient(to_right,rgb(10_25_57/0.92)_0%,rgb(10_25_57/0.78)_34%,rgb(10_25_57/0.15)_62%,transparent_80%)]"
         aria-hidden="true"
       />
       <div className="container-x relative grid min-h-[calc(100svh-var(--header-offset))] content-end gap-5 pt-24 pb-5 sm:gap-7 sm:pb-6 md:min-h-[min(calc(100svh-var(--header-offset)),58rem)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:content-center md:items-end md:pt-14 md:pb-10">

@@ -20,7 +20,7 @@ export default {
   images: {
     // Home hero (full-bleed hybrid) and its thumbnails
     'hero-sauna-kuutamo': { file: O + 'sauna-kuutamolla.jpg', widths: wide },
-    'hero-sauna-kuutamo-phone': { file: O + 'sauna-kuutamolla.jpg', widths: phone, crop: [1100, 0, 1250, 1373] },
+    'hero-sauna-kuutamo-phone': { file: O + 'sauna-kuutamolla.jpg', widths: phone, crop: [1050, 250, 1300, 1123] },
     'thumb-avanto': { file: O + 'avanto-pakkasaamuna.jpg', widths: thumb, crop: [850, 250, 1500, 1123] },
     'thumb-kesa': { file: O + 'kesaranta-laituri.jpg', widths: thumb, crop: [250, 0, 1195, 896] },
     'thumb-talvisauna': { file: O + 'sauna-talvipaivana.jpg', widths: thumb },

@@ -96,8 +96,8 @@ test('live sauna status renders in the browser', async ({ page }) => {
 
 test('contact page: the form is the first content after the heading', async ({ page }) => {
   await page.goto(url('/yhteystiedot'))
-  const order = await page.locator('#main > *').evaluateAll((els) => els.map((el) => el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '')))
-  expect(order[0]).toBe('header')
+  const order = await page.locator('#main > *').evaluateAll((els) => els.map((el) => (el.querySelector('h1') ? 'heading' : el.tagName.toLowerCase() + (el.id ? `#${el.id}` : ''))))
+  expect(order[0]).toBe('heading')
   expect(order[1]).toBe('section#lomake')
 })
 

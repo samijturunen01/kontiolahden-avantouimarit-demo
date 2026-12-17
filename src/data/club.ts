@@ -27,7 +27,6 @@ export const BOARD = {
   term: '2026–2027',
   chair: { name: 'Anna-Maija Hakalin', role: 'Puheenjohtaja' },
   members: [
-    { name: 'Markku Hukka', role: 'Varapuheenjohtaja' },
     { name: 'Kimmo Karttunen', role: 'Saunatonttu' },
     { name: 'Tor Kosonen', role: 'Saunatonttu' },
     { name: 'Aaro Nikulainen', role: 'Saunatonttu' },
@@ -35,6 +34,7 @@ export const BOARD = {
     { name: 'Irja Suomalainen', role: 'Rahastonhoitaja' },
   ],
   deputies: [
+    { name: 'Markku Hukka', role: 'Varapuheenjohtaja' },
     { name: 'Tuija Lautamatti', role: 'Sihteeri' },
     { name: 'Heli Kuivalainen', role: '' },
     { name: 'Elisa Repo', role: '' },
