@@ -124,22 +124,22 @@ export const site = {
   business: {
     // legalName, businessId, phone, email and address: src/content/business.json (TALOS-managed facts)
     ...businessFacts,
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    areaServed: ['Kontiolahti'],
+    sameAs: ['https://www.facebook.com/profile.php?id=100054377236736', 'https://www.instagram.com/kontiolahden_avantouimarit/'],
+    schemaType: 'SportsClub',
   },
   seo: {
     titleTemplate: '%s | Kontiolahden Avantouimarit ry',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Kontiolahden Avantouimarien avantosauna kuutamolla Höytiäisen rannalla',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-17',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -147,6 +147,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['barlow-condensed-latin-700-normal', 'barlow-latin-400-normal'],
   },
 } satisfies SiteConfig as SiteConfig

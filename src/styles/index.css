@@ -12,8 +12,244 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * BRAND KIT – Kontiolahden Avantouimarit ry ("Löyly & railo").
+ * The club has no designed logo; its identity is the hand-painted sign on the sauna wall
+ * (also the Instagram profile picture). Colours measured with npm run brand:colors
+ * (docs/PROJECT_STATUS.md → Brand kit):
+ *   sign ink #1B120C, sign board #885A38, log wall #B2A173 (kav-fb-093),
+ *   deep avanto water #0A1939 / #304364, ice #6A8FB6 (kav-fb-028),
+ *   door and roof red #682E25 (kav-fb-026), sauna window glow #D39462 (kav-fb-016).
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  --color-ink: #1b120c; /* sign ink */
+  --color-ink-soft: #5a4e44; /* derived: ink tinted toward the pine board, body text secondary */
+  --color-paper: #f4f1ea; /* snow paper tinted toward the honey log wall */
+  --color-paper-2: #eae4d8; /* log-wall tint surface */
+  --color-ice-50: #e6edf4; /* ice tint surface */
+  --color-pine: #885a38; /* sign board */
+  --color-pine-deep: #6e4529; /* derived: pine for text */
+  --color-honey: #b2a173; /* log wall */
+  --color-lake: #0a1939; /* deep avanto water */
+  --color-lake-2: #304364; /* avanto water, lighter */
+  --color-ice: #6a8fb6; /* ice */
+  --color-ice-deep: #3e5f86; /* derived: ice for links on light */
+  --color-ice-light: #9fb8d6; /* derived: ice for text on lake */
+  --color-ember: #682e25; /* sauna door and roof */
+  --color-glow: #d39462; /* sauna window glow */
+  --color-glow-light: #e8b583; /* derived: glow for text on lake */
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', 'Segoe UI', Arial, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    --header-offset: 4.5rem;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-glow);
+    color: var(--color-lake);
+  }
+}
+
+@layer components {
+  /* Buttons: one primary per context. On light: ember (sauna door); on dark: glow (window light). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s var(--ease-out-soft);
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    background: var(--color-ember);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #52241d;
+  }
+  .btn-glow {
+    background: var(--color-glow);
+    color: var(--color-lake);
+  }
+  .btn-glow:hover {
+    background: var(--color-glow-light);
+  }
+  .btn-ghost {
+    border: 2px solid currentColor;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .btn-ghost-light {
+    border: 2px solid rgb(244 241 234 / 0.85);
+    color: var(--color-paper);
+  }
+  .btn-ghost-light:hover {
+    background: var(--color-paper);
+    color: var(--color-lake);
+  }
+
+  .link {
+    color: var(--color-ice-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+    color: var(--color-ink);
+  }
+
+  /* Eyebrow with the Λ gable motif (the sign's crossbarless A). */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .prose-club p + p {
+    margin-top: 1em;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Signature hero moment "Sauna lämpiää" (homepage only, ≤1.5 s, plays once on a fresh load).
+ * The blue night cools off the photo while the window light of the sauna blooms and the Λ gable
+ * draws itself. Only decorative layers move; the H1, lead, CTAs and navigation are static.
+ * The resting state below IS the final state (no html.intro → nothing animates).
+ * ------------------------------------------------------------------------------------------- */
+.hero-night {
+  background: linear-gradient(180deg, rgb(10 25 57 / 0.85), rgb(48 67 100 / 0.65));
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(211 148 98 / 0.42), rgb(211 148 98 / 0.12) 55%, transparent 75%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 60%;
+}
+.hero-gable path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.intro .hero-night {
+  animation: hero-night-out 1.3s var(--ease-out-soft) both;
+}
+html.intro .hero-glow {
+  animation: hero-glow-in 1.4s 0.1s var(--ease-out-soft) both;
+}
+html.intro .hero-gable path {
+  animation: hero-gable-draw 1.1s 0.25s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes hero-night-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hero-glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes hero-gable-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scroll reveal of decorative frames only (never text): images unveil from the gable line. */
+html.js .reveal-img {
+  clip-path: inset(0 0 0 0);
+}
+html.js .reveal-img[data-reveal='pending'] {
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 0.9s var(--ease-out-soft);
+}
+html.js .reveal-img[data-reveal='done'] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s var(--ease-out-soft);
 }
 
 @layer base {

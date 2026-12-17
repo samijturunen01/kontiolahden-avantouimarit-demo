@@ -3,14 +3,13 @@
  * Nothing secret here: TURNSTILE_SECRET and TO_EMAIL live only in the Apps Script project's
  * Script properties.
  *
- * STARTER DEFAULT: mirrors the Hermes simple contact form (src/core/forms/presets.ts →
- * contactForm). The unit test apps-script/site-sync.test.ts fails if these fields drift from
- * the frontend form registered under `formId` in src/forms.ts.
+ * Kontiolahden Avantouimarit ry: mirrors the inquiry form in src/forms.ts (formId "contact").
+ * The unit test apps-script/site-sync.test.ts fails if these fields drift from the frontend form.
  */
 var SITE = {
   /** Frontend form this backend serves (src/forms.ts). */
   formId: 'contact',
-  name: 'Asiakkaan verkkosivut',
+  name: 'Kontiolahden Avantouimarit ry',
   senderName: 'Verkkosivujen yhteydenottolomake',
   subjectPrefix: 'Uusi yhteydenotto verkkosivuilta',
   /** Turnstile action. Must match site.config.ts → forms.captchaAction. */
@@ -23,16 +22,23 @@ var SITE = {
    */
   allowedHostnames: ['localhost'],
   /** Accent colour of the long-text blocks in the notification email. */
-  accentColor: '#888888',
+  accentColor: '#682E25',
   /**
    * Form fields in email order – the same keys and limits as the frontend form.
    * type: 'email' | 'phone' | 'long' (multi-line) | omitted (one line)
    * options: { value: 'Label', ... } limits the value to a fixed list.
    */
   fields: [
-    { key: 'name', label: 'Nimi', required: true, min: 2, max: 80 },
+    { key: 'aihe', label: 'Aihe', required: true, max: 200, options: { vuokraus: 'Saunan vuokraus', jasenyys: 'Jäsenhakemus', muu: 'Muu kysymys' } },
+    { key: 'vuokraaja', label: 'Vuokraaja', max: 200, options: { jasen: 'Seuran jäsen', yksityinen: 'Yksityishenkilö tai perhe', yhteiso: 'Yritys tai yhteisö' } },
+    { key: 'ajankohta', label: 'Toivottu päivä ja kellonaika', max: 120 },
+    { key: 'henkilomaara', label: 'Arvioitu henkilömäärä', max: 40 },
+    { key: 'jasenlaji', label: 'Jäsenyys', max: 200, options: { aikuinen: 'Aikuinen', nuori: 'Nuori 15–18 v. tai opiskelija', lapsi: 'Lapsi alle 15 v.', kannattava: 'Kannattava jäsen' } },
+    { key: 'osoite', label: 'Postiosoite', max: 200 },
+    { key: 'nimi', label: 'Nimi', required: true, min: 2, max: 80 },
     { key: 'email', label: 'Sähköposti', required: true, max: 120, type: 'email' },
-    { key: 'phone', label: 'Puhelinnumero', max: 30, type: 'phone' },
-    { key: 'message', label: 'Viesti', required: true, min: 10, max: 2000, type: 'long' },
+    { key: 'puhelin', label: 'Puhelinnumero', max: 30, type: 'phone' },
+    { key: 'kysymys', label: 'Kysymys', min: 5, max: 2000, type: 'long' },
+    { key: 'lisatiedot', label: 'Lisätiedot', max: 2000, type: 'long' },
   ],
 }

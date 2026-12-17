@@ -1,1 +1,379 @@
-{}
+{
+  "hero-sauna-kuutamo": {
+    "width": 3051,
+    "height": 1373,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048,
+      2560,
+      3051
+    ],
+    "fallback": 960
+  },
+  "hero-sauna-kuutamo-phone": {
+    "width": 1000,
+    "height": 1098,
+    "widths": [
+      400,
+      600,
+      800,
+      1000
+    ],
+    "fallback": 800
+  },
+  "thumb-avanto": {
+    "width": 900,
+    "height": 674,
+    "widths": [
+      320,
+      480,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "thumb-kesa": {
+    "width": 900,
+    "height": 675,
+    "widths": [
+      320,
+      480,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "thumb-talvisauna": {
+    "width": 900,
+    "height": 675,
+    "widths": [
+      320,
+      480,
+      640,
+      900
+    ],
+    "fallback": 900
+  },
+  "band-saunavuorot": {
+    "width": 3051,
+    "height": 1373,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048,
+      2560,
+      3051
+    ],
+    "fallback": 960
+  },
+  "band-saunavuorot-phone": {
+    "width": 1000,
+    "height": 1056,
+    "widths": [
+      400,
+      600,
+      800,
+      1000
+    ],
+    "fallback": 800
+  },
+  "band-vuokraus": {
+    "width": 2048,
+    "height": 922,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ],
+    "fallback": 960
+  },
+  "band-vuokraus-phone": {
+    "width": 880,
+    "height": 922,
+    "widths": [
+      400,
+      600,
+      800,
+      880
+    ],
+    "fallback": 800
+  },
+  "band-jasenyys": {
+    "width": 2000,
+    "height": 896,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2000
+    ],
+    "fallback": 960
+  },
+  "band-jasenyys-phone": {
+    "width": 880,
+    "height": 896,
+    "widths": [
+      400,
+      600,
+      800,
+      880
+    ],
+    "fallback": 800
+  },
+  "band-hinnasto": {
+    "width": 3051,
+    "height": 1373,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048,
+      2560,
+      3051
+    ],
+    "fallback": 960
+  },
+  "band-hinnasto-phone": {
+    "width": 1000,
+    "height": 1056,
+    "widths": [
+      400,
+      600,
+      800,
+      1000
+    ],
+    "fallback": 800
+  },
+  "band-yhdistys": {
+    "width": 2048,
+    "height": 922,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ],
+    "fallback": 960
+  },
+  "band-yhdistys-phone": {
+    "width": 880,
+    "height": 922,
+    "widths": [
+      400,
+      600,
+      800,
+      880
+    ],
+    "fallback": 800
+  },
+  "avanto": {
+    "width": 1600,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "avantoportaat": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kyltti": {
+    "width": 1440,
+    "height": 1072,
+    "widths": [
+      480,
+      720,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "revontulet": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      480,
+      720,
+      1024
+    ],
+    "fallback": 1024
+  },
+  "sauna-kesa": {
+    "width": 858,
+    "height": 858,
+    "widths": [
+      480,
+      720,
+      858
+    ],
+    "fallback": 858
+  },
+  "tyyni-jarvi": {
+    "width": 1600,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "takkatupa": {
+    "width": 1600,
+    "height": 722,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "terassi": {
+    "width": 896,
+    "height": 2000,
+    "widths": [
+      400,
+      600,
+      896
+    ],
+    "fallback": 896
+  },
+  "sauna-ilta": {
+    "width": 1600,
+    "height": 717,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "aallonmurtaja": {
+    "width": 1600,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "laituri-huurre": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      400,
+      600,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "iltarusko": {
+    "width": 1600,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "ilta-aurinko": {
+    "width": 1600,
+    "height": 717,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "jaavallit": {
+    "width": 1600,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kesaranta": {
+    "width": 1600,
+    "height": 717,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "talvisauna": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "laituri-lasku": {
+    "width": 1600,
+    "height": 898,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  }
+}
