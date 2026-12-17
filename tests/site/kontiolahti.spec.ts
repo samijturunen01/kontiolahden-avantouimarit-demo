@@ -110,12 +110,13 @@ test('links preselect the form topic and the renter', async ({ page }) => {
 })
 
 test('membership topic asks for the postal address; the demo sends nothing', async ({ page }) => {
-  const requests: string[] = []
-  page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1')) requests.push(r.url())
-  })
   await page.goto(url('/yhteystiedot?aihe=jasenyys#lomake'))
   await ready(page)
+  const origin = new URL(page.url()).origin
+  const requests: string[] = []
+  page.on('request', (r) => {
+    if (new URL(r.url()).origin !== origin) requests.push(r.url())
+  })
   await expect(page.getByLabel(/Postiosoite/)).toBeVisible()
   await page.getByRole('radio', { name: 'Aikuinen' }).check()
   await page.getByLabel(/Postiosoite/).fill('Testikatu 1, 80100 Joensuu')
