@@ -103,4 +103,5 @@ All photos are the club's own (Facebook page photo set, old blog) – covered by
 
 ## Deployment status
 
-See the top table; updated at deployment.
+- 17.12.2026: repository created (public), Pages source GitHub Actions, `DEPLOY_ENABLED=true`. Deploy workflow green (build, check, check:secrets, verify:deploy, full e2e).
+- Live verified: `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop --project=mobile` → all pass (136 run, 17 skipped by viewport). Direct subpage URLs return 200, unknown URLs 404.
